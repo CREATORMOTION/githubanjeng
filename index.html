@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CreatorMotionID - Top Up Game Termurah</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @keyframes confetti {
+            0% {
+                transform: rotateZ(0deg) translate3d(0, 0, 0) rotateX(0deg);
+            }
+
+            100% {
+                transform: rotateZ(180deg) translate3d(-3000px, 3000px, 0) rotateX(180deg);
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #FFD700;
+            /* emas utama */
+            animation: confetti 3s ease-in-out infinite;
+            z-index: 1000;
+        }
+
+        .confetti:nth-child(odd) {
+            background: #FFC300;
+            animation-delay: 0.5s;
+        }
+
+        /* emas lebih gelap */
+        .confetti:nth-child(3n) {
+            background: #FFF8DC;
+            animation-delay: 1s;
+        }
+
+        /* ivory gold */
+        .confetti:nth-child(4n) {
+            background: #DAA520;
+            animation-delay: 1.5s;
+        }
+
+        /* goldenrod */
+
+        .carousel-container {
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .carousel-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .carousel-item {
+            scroll-snap-align: start;
+            flex: none;
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+
+        @media (max-width: 480px) {
+            .game-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 4px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .game-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 12px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .game-grid {
+                grid-template-columns: repeat(6, 1fr);
+                gap: 16px;
+            }
+        }
+
+        .gradient-text {
+            background: linear-gradient(45deg, #FFD700, #FFC300, #DAA520);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% {
+                transform: translate(0, 0px);
+            }
+
+            50% {
+                transform: translate(0, -10px);
+            }
+
+            100% {
+                transform: translate(0, -0px);
+            }
+        }
+
+        .slide-in {
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+            }
+
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        /* Banner Carousel Styles */
+        .banner-carousel {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        @media (max-width: 768px) {
+            .banner-carousel {
+                height: 120px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .banner-carousel {
+                height: 100px;
+            }
+        }
+
+        .banner-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .banner-slide.active {
+            opacity: 1;
+        }
+
+        .banner-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .banner-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(0, 0, 0, 0.6), rgba(218, 165, 32, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .banner-content h1 {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .banner-content p {
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Game Image Styles - Square 90x90px */
+        .game-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 480px) {
+            .game-image {
+                width: 60px;
+                height: 60px;
+            }
+        }
+
+        .game-card-image {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .footer {
+            background-color: #4e4e4e;
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .warning {
+            color: red;
+            background-color: #fff3cd;
+            padding: 7px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        /* Mobile optimizations */
+        @media (max-width: 768px) {
+            .mobile-text-sm {
+                font-size: 0.875rem;
+            }
+
+            .mobile-text-xs {
+                font-size: 0.75rem;
+            }
+
+            .mobile-p-2 {
+                padding: 0.5rem;
+            }
+
+            .mobile-p-3 {
+                padding: 0.75rem;
+            }
+
+            .mobile-mb-2 {
+                margin-bottom: 0.5rem;
+            }
+
+            .mobile-mb-4 {
+                margin-bottom: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .game-grid .bg-gray-900 {
+                padding: 0.5rem;
+            }
+
+            .game-grid h3 {
+                font-size: 0.75rem;
+            }
+
+            .carousel-item .bg-gray-900 {
+                padding: 0.5rem;
+                width: 110px;
+            }
+
+            .carousel-item h3 {
+                font-size: 0.75rem;
+            }
+
+            .carousel-item p {
+                font-size: 0.625rem;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-black text-yellow-400">
+
+    <!-- Preloader -->
+    <div id="preloader"
+        class="fixed inset-0 bg-gradient-to-br from-black via-gray-900 to-yellow-900 flex items-center justify-center z-50">
+        <div class="text-center">
+            <div class="floating mb-4">
+                <img src="LOGO.png" alt="CreatorMotionID"
+                    class="w-20 h-20 mx-auto rounded-full border-2 border-yellow-400">
+            </div>
+            <h2 class="text-2xl font-bold gradient-text">CreatorMotionID</h2>
+            <div class="mt-4 flex space-x-1 justify-center">
+                <div class="w-2 h-2 bg-yellow-400 rounded-full animate-bounce"></div>
+                <div class="w-2 h-2 bg-yellow-400 rounded-full animate-bounce" style="animation-delay: 0.1s"></div>
+                <div class="w-2 h-2 bg-yellow-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-gray-900 border-b border-yellow-600 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <img src="LOGO.png" alt="Logo" class="w-8 h-8 rounded-lg border border-yellow-400">
+                    <span class="ml-2 font-bold text-lg gradient-text">CreatorMotionID</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#" onclick="showPage('home')"
+                            class="nav-link px-3 py-2 rounded-md text-sm font-medium text-yellow-400 hover:bg-gray-800 hover:text-yellow-300">Beranda</a>
+                        <a href="#" onclick="showPage('cek-transaksi')"
+                            class="nav-link px-3 py-2 rounded-md text-sm font-medium text-yellow-400 hover:bg-gray-800 hover:text-yellow-300">Cek
+                            Transaksi</a>
+                        <a href="#" onclick="showPage('leaderboard')"
+                            class="nav-link px-3 py-2 rounded-md text-sm font-medium text-yellow-400 hover:bg-gray-800 hover:text-yellow-300">Leaderboard</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()"
+                        class="text-yellow-400 hover:bg-gray-800 hover:text-yellow-300 px-3 py-2 rounded-md text-sm font-medium">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-900 border-t border-yellow-600">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#" onclick="showPage('home'); toggleMobileMenu()"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-yellow-400 hover:bg-gray-800 hover:text-yellow-300">Beranda</a>
+                <a href="#" onclick="showPage('cek-transaksi'); toggleMobileMenu()"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-yellow-400 hover:bg-gray-800 hover:text-yellow-300">Cek
+                    Transaksi</a>
+                <a href="#" onclick="showPage('leaderboard'); toggleMobileMenu()"
+                    class="block px-3 py-2 rounded-md text-base font-medium text-yellow-400 hover:bg-gray-800 hover:text-yellow-300">Leaderboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page">
+        <!-- Banner Carousel -->
+        <div class="banner-carousel relative bg-gradient-to-r from-purple-600 to-blue-600 overflow-hidden">
+            <div class="banner-slide active">
+                <img src="12.jpg" alt="Banner 1">
+            </div>
+            <div class="banner-slide">
+                <img src="13.jpg" alt="Banner 2">
+            </div>
+            <div class="banner-overlay">
+                <div class="banner-content max-w-4xl mx-auto px-4">
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="max-w-7xl mx-auto px-2 sm:px-4 lg:px-8 mt-4">
+            <div class="flex space-x-1 bg-gray-900 rounded-lg p-1 border border-yellow-600">
+                <button onclick="showTab('topup')"
+                    class="tab-btn flex-1 px-2 md:px-4 py-2 text-xs md:text-sm font-medium rounded-md transition-colors duration-200 bg-yellow-600 text-black">
+                    <i class="fas fa-gamepad mr-1 md:mr-2"></i>Top Up Game
+                </button>
+                <button onclick="showTab('reseller')"
+                    class="tab-btn flex-1 px-2 md:px-4 py-2 text-xs md:text-sm font-medium rounded-md transition-colors duration-200 text-yellow-400 hover:text-yellow-300 hover:bg-gray-800">
+                    <i class="fas fa-store mr-1 md:mr-2"></i>Reseller
+                </button>
+                <button onclick="showTab('voucher')"
+                    class="tab-btn flex-1 px-2 md:px-4 py-2 text-xs md:text-sm font-medium rounded-md transition-colors duration-200 text-yellow-400 hover:text-yellow-300 hover:bg-gray-800">
+                    <i class="fas fa-ticket-alt mr-1 md:mr-2"></i>Voucher
+                </button>
+            </div>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="max-w-7xl mx-auto px-2 sm:px-4 lg:px-8 mt-4">
+            <!-- Top Up Games Tab -->
+            <div id="topup-tab" class="tab-content">
+                <!-- Rekomendasi -->
+                <div class="mb-6">
+                    <h2 class="text-lg md:text-xl font-bold mb-3 md:mb-4 flex items-center text-yellow-300">
+                        <i class="fas fa-star text-yellow-400 mr-2"></i>Rekomendasi
+                    </h2>
+                    <div class="carousel-container flex overflow-x-auto space-x-2 md:space-x-3 pb-2">
+                        <div class="carousel-item flex-none">
+                            <div onclick="showGameDetail('mlbb')"
+                                class="bg-gray-900 border border-yellow-600 rounded-lg p-2 md:p-3 cursor-pointer hover:bg-gray-800 hover:border-yellow-400 transition-colors w-28 md:w-32">
+                                <img src="https://via.placeholder.com/80x80/1f2937/fbbf24?text=ML" alt="Mobile Legends"
+                                    class="game-image mx-auto mb-2">
+                                <h3 class="text-xs md:text-sm font-medium text-center text-yellow-300">Mobile Legends
+                                </h3>
+                                <p class="text-xs text-yellow-500 text-center">Bang Bang</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item flex-none">
+                            <div onclick="showGameDetail('freefire')"
+                                class="bg-gray-900 border border-yellow-600 rounded-lg p-2 md:p-3 cursor-pointer hover:bg-gray-800 hover:border-yellow-400 transition-colors w-28 md:w-32">
+                                <img src="https://via.placeholder.com/80x80/1f2937/fbbf24?text=FF" alt="Free Fire"
+                                    class="game-image mx-auto mb-2">
+                                <h3 class="text-xs md:text-sm font-medium text-center text-yellow-300">Free Fire</h3>
+                                <p class="text-xs text-yellow-500 text-center">Garena</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- All Games -->
+                <div>
+                    <h2 class="text-lg md:text-xl font-bold mb-3 md:mb-4 flex items-center text-yellow-300">
+                        <i class="fas fa-fire text-red-400 mr-2"></i>Semua Game (25 Games)
+                    </h2>
+                    <div class="game-grid">
+                        <div onclick="showGameDetail('freefire')"
+                            class="bg-gray-900 border border-yellow-600 rounded-lg p-2 md:p-3 cursor-pointer hover:bg-gray-800 hover:border-yellow-400 transition-colors">
+                            <img src="ff.jpg" alt="Free Fire" class="game-card-image mb-2">
+                            <h3 class="text-xs md:text-sm font-medium text-center text-yellow-300">Free Fire</h3>
+                        </div>
+                        <div onclick="showGameDetail('pubg')"
+                            class="bg-gray-900 border border-yellow-600 rounded-lg p-2 md:p-3 cursor-pointer hover:bg-gray-800 hover:border-yellow-400 transition-colors">
+                            <img src="PUBG.png" alt="PUBG Mobile" class="game-card-image mb-2">
+                            <h3 class="text-xs md:text-sm font-medium text-center text-yellow-300">PUBG Mobile</h3>
+                        </div>
+                        <div onclick="showGameDetail('mlbb')"
+                            class="bg-gray-900 border border-yellow-600 rounded-lg p-2 md:p-3 cursor-pointer hover:bg-gray-800 hover:border-yellow-400 transition-colors">
+                            <img src="ML.jpeg" alt="Mobile Legends" class="game-card-image mb-2">
+                            <h3 class="text-xs md:text-sm font-medium text-center text-yellow-300">Mobile Legends</h3>
+                        </div>
+                        <div onclick="showGameDetail('genshin')"
+                            class="bg-gray-900 border border-yellow-600 rounded-lg p-2 md:p-3 cursor-pointer hover:bg-gray-800 hover:border-yellow-400 transition-colors">
+                            <img src="GENSIN.png" alt="Genshin Impact" class="game-card-image mb-2">
+                            <h3 class="text-xs md:text-sm font-medium text-center text-yellow-300">Genshin Impact</h3>
+                        </div>
+                        <div onclick="showGameDetail('valorant')"
+                            class="bg-gray-900 border border-yellow-600 rounded-lg p-2 md:p-3 cursor-pointer hover:bg-gray-800 hover:border-yellow-400 transition-colors">
+                            <img src="https://via.placeholder.com/100x100/1f2937/fbbf24?text=VAL" alt="Valorant"
+                                class="game-card-image mb-2">
+                            <h3 class="text-xs md:text-sm font-medium text-center text-yellow-300">Valorant</h3>
+                        </div>
+                        <div onclick="showGameDetail('roblox')"
+                            class="bg-gray-900 border border-yellow-600 rounded-lg p-2 md:p-3 cursor-pointer hover:bg-gray-800 hover:border-yellow-400 transition-colors">
+                            <img src="https://via.placeholder.com/100x100/1f2937/fbbf24?text=RBX" alt="Roblox"
+                                class="game-card-image mb-2">
+                            <h3 class="text-xs md:text-sm font-medium text-center text-yellow-300">Roblox</h3>
+                        </div>
+                        <div onclick="showGameDetail('wildrift')"
+                            class="bg-gray-900 border border-yellow-600 rounded-lg p-2 md:p-3 cursor-pointer hover:bg-gray-800 hover:border-yellow-400 transition-colors">
+                            <img src="https://via.placeholder.com/100x100/1f2937/fbbf24?text=WR" alt="Wild Rift"
+                                class="game-card-image mb-2">
+                            <h3 class="text-xs md:text-sm font-medium text-center text-yellow-300">Wild Rift</h3>
+                        </div>
+                        <div onclick="showGameDetail('codm')"
+                            class="bg-gray-900 border border-yellow-600 rounded-lg p-2 md:p-3 cursor-pointer hover:bg-gray-800 hover:border-yellow-400 transition-colors">
+                            <img src="https://via.placeholder.com/100x100/1f2937/fbbf24?text=COD" alt="Call of Duty"
+                                class="game-card-image mb-2">
+                            <h3 class="text-xs md:text-sm font-medium text-center text-yellow-300">Call of Duty</h3>
+                        </div>
+                        <div onclick="showGameDetail('hok')"
+                            class="bg-gray-900 border border-yellow-600 rounded-lg p-2 md:p-3 cursor-pointer hover:bg-gray-800 hover:border-yellow-400 transition-colors">
+                            <img src="https://via.placeholder.com/100x100/1f2937/fbbf24?text=HOK" alt="Honor of Kings"
+                                class="game-card-image mb-2">
+                            <h3 class="text-xs md:text-sm font-medium text-center text-yellow-300">Honor of Kings</h3>
+                        </div>
+                        <div onclick="showGameDetail('hokstarrail')"
+                            class="bg-gray-900 border border-yellow-600 rounded-lg p-2 md:p-3 cursor-pointer hover:bg-gray-800 hover:border-yellow-400 transition-colors">
+                            <img src="https://via.placeholder.com/100x100/1f2937/fbbf24?text=HSR"
+                                alt="Honkai: Star Rail" class="game-card-image mb-2">
+                            <h3 class="text-xs md:text-sm font-medium text-center text-yellow-300">Honkai: Star Rail
+                            </h3>
+                        </div>
+                        <div onclick="showGameDetail('ragnarokorigin')"
+                            class="bg-gray-900 border border-yellow-600 rounded-lg p-2 md:p-3 cursor-pointer hover:bg-gray-800 hover:border-yellow-400 transition-colors">
+                            <img src="https://via.placeholder.com/100x100/1f2937/fbbf24?text=RO" alt="Ragnarok Origin"
+                                class="game-card-image mb-2">
+                            <h3 class="text-xs md:text-sm font-medium text-center text-yellow-300">Ragnarok Origin</h3>
+                        </div>
+                        <div onclick="showGameDetail('higgsdomino')"
+                            class="bg-gray-900 border border-yellow-600 rounded-lg p-2 md:p-3 cursor-pointer hover:bg-gray-800 hover:border-yellow-400 transition-colors">
+                            <img src="https://via.placeholder.com/100x100/1f2937/fbbf24?text=HD"
+                                alt="Higgs Domino Island" class="game-card-image mb-2">
+                            <h3 class="text-xs md:text-sm font-medium text-center text-yellow-300">Higgs Domino Island
+                            </h3>
+                        </div>
+                        <div onclick="showGameDetail('aov')"
+                            class="bg-gray-900 border border-yellow-600 rounded-lg p-2 md:p-3 cursor-pointer hover:bg-gray-800 hover:border-yellow-400 transition-colors">
+                            <img src="https://via.placeholder.com/100x100/1f2937/fbbf24?text=AOV" alt="Arena of Valor"
+                                class="game-card-image mb-2">
+                            <h3 class="text-xs md:text-sm font-medium text-center text-yellow-300">Arena of Valor</h3>
+                        </div>
+                        <div onclick="showGameDetail('ragnarokm')"
+                            class="bg-gray-900 border border-yellow-600 rounded-lg p-2 md:p-3 cursor-pointer hover:bg-gray-800 hover:border-yellow-400 transition-colors">
+                            <img src="https://via.placeholder.com/100x100/1f2937/fbbf24?text=ROM"
+                                alt="Ragnarok M: Eternal Love" class="game-card-image mb-2">
+                            <h3 class="text-xs md:text-sm font-medium text-center text-yellow-300">Ragnarok M: Eternal
+                                Love</h3>
+                        </div>
+                        <div onclick="showGameDetail('onepunch')"
+                            class="bg-gray-900 border border-yellow-600 rounded-lg p-2 md:p-3 cursor-pointer hover:bg-gray-800 hover:border-yellow-400 transition-colors">
+                            <img src="https://via.placeholder.com/100x100/1f2937/fbbf24?text=OPM"
+                                alt="One Punch Man: The Strongest" class="game-card-image mb-2">
+                            <h3 class="text-xs md:text-sm font-medium text-center text-yellow-300">One Punch Man: The
+                                Strongest</h3>
+                        </div>
+                        <div onclick="showGameDetail('identityv')"
+                            class="bg-gray-900 border border-yellow-600 rounded-lg p-2 md:p-3 cursor-pointer hover:bg-gray-800 hover:border-yellow-400 transition-colors">
+                            <img src="https://via.placeholder.com/100x100/1f2937/fbbf24?text=IDV" alt="Identity V"
+                                class="game-card-image mb-2">
+                            <h3 class="text-xs md:text-sm font-medium text-center text-yellow-300">Identity V</h3>
+                        </div>
+                        <div onclick="showGameDetail('lifeafter')"
+                            class="bg-gray-900 border border-yellow-600 rounded-lg p-2 md:p-3 cursor-pointer hover:bg-gray-800 hover:border-yellow-400 transition-colors">
+                            <img src="https://via.placeholder.com/100x100/1f2937/fbbf24?text=LA" alt="LifeAfter"
+                                class="game-card-image mb-2">
+                            <h3 class="text-xs md:text-sm font-medium text-center text-yellow-300">LifeAfter</h3>
+                        </div>
+                        <div onclick="showGameDetail('ffbrave')"
+                            class="bg-gray-900 border border-yellow-600 rounded-lg p-2 md:p-3 cursor-pointer hover:bg-gray-800 hover:border-yellow-400 transition-colors">
+                            <img src="https://via.placeholder.com/100x100/1f2937/fbbf24?text=FFBE"
+                                alt="Final Fantasy Brave Exvius" class="game-card-image mb-2">
+                            <h3 class="text-xs md:text-sm font-medium text-center text-yellow-300">Final Fantasy Brave
+                                Exvius</h3>
+                        </div>
+                        <div onclick="showGameDetail('dragonnest2')"
+                            class="bg-gray-900 border border-yellow-600 rounded-lg p-2 md:p-3 cursor-pointer hover:bg-gray-800 hover:border-yellow-400 transition-colors">
+                            <img src="https://via.placeholder.com/100x100/1f2937/fbbf24?text=DN2" alt="Dragon Nest 2"
+                                class="game-card-image mb-2">
+                            <h3 class="text-xs md:text-sm font-medium text-center text-yellow-300">Dragon Nest 2</h3>
+                        </div>
+                        <div onclick="showGameDetail('tof')"
+                            class="bg-gray-900 border border-yellow-600 rounded-lg p-2 md:p-3 cursor-pointer hover:bg-gray-800 hover:border-yellow-400 transition-colors">
+                            <img src="https://via.placeholder.com/100x100/1f2937/fbbf24?text=TOF" alt="Tower of Fantasy"
+                                class="game-card-image mb-2">
+                            <h3 class="text-xs md:text-sm font-medium text-center text-yellow-300">Tower of Fantasy</h3>
+                        </div>
+                        <div onclick="showGameDetail('gos')"
+                            class="bg-gray-900 border border-yellow-600 rounded-lg p-2 md:p-3 cursor-pointer hover:bg-gray-800 hover:border-yellow-400 transition-colors">
+                            <img src="https://via.placeholder.com/100x100/1f2937/fbbf24?text=GOS" alt="Game of Sultans"
+                                class="game-card-image mb-2">
+                            <h3 class="text-xs md:text-sm font-medium text-center text-yellow-300">Game of Sultans</h3>
+                        </div>
+                        <div onclick="showGameDetail('maplestorym')"
+                            class="bg-gray-900 border border-yellow-600 rounded-lg p-2 md:p-3 cursor-pointer hover:bg-gray-800 hover:border-yellow-400 transition-colors">
+                            <img src="https://via.placeholder.com/100x100/1f2937/fbbf24?text=MSM" alt="MapleStory M"
+                                class="game-card-image mb-2">
+                            <h3 class="text-xs md:text-sm font-medium text-center text-yellow-300">MapleStory M</h3>
+                        </div>
+                        <div onclick="showGameDetail('lostsaga')"
+                            class="bg-gray-900 border border-yellow-600 rounded-lg p-2 md:p-3 cursor-pointer hover:bg-gray-800 hover:border-yellow-400 transition-colors">
+                            <img src="https://via.placeholder.com/100x100/1f2937/fbbf24?text=LS" alt="Lost Saga Origin"
+                                class="game-card-image mb-2">
+                            <h3 class="text-xs md:text-sm font-medium text-center text-yellow-300">Lost Saga Origin</h3>
+                        </div>
+                        <div onclick="showGameDetail('narutoslugfestx')"
+                            class="bg-gray-900 border border-yellow-600 rounded-lg p-2 md:p-3 cursor-pointer hover:bg-gray-800 hover:border-yellow-400 transition-colors">
+                            <img src="https://via.placeholder.com/100x100/1f2937/fbbf24?text=NSX" alt="Naruto SlugfestX"
+                                class="game-card-image mb-2">
+                            <h3 class="text-xs md:text-sm font-medium text-center text-yellow-300">Naruto SlugfestX</h3>
+                        </div>
+                        <div onclick="showGameDetail('muorigin3')"
+                            class="bg-gray-900 border border-yellow-600 rounded-lg p-2 md:p-3 cursor-pointer hover:bg-gray-800 hover:border-yellow-400 transition-colors">
+                            <img src="https://via.placeholder.com/100x100/1f2937/fbbf24?text=MU3" alt="MU Origin 3"
+                                class="game-card-image mb-2">
+                            <h3 class="text-xs md:text-sm font-medium text-center text-yellow-300">MU Origin 3</h3>
+                        </div>
+                        <div onclick="showGameDetail('lor')"
+                            class="bg-gray-900 border border-yellow-600 rounded-lg p-2 md:p-3 cursor-pointer hover:bg-gray-800 hover:border-yellow-400 transition-colors">
+                            <img src="https://via.placeholder.com/100x100/1f2937/fbbf24?text=LOR"
+                                alt="Legends of Runeterra" class="game-card-image mb-2">
+                            <h3 class="text-xs md:text-sm font-medium text-center text-yellow-300">Legends of Runeterra
+                            </h3>
+                        </div>
+                        <div onclick="showGameDetail('saintseiya')"
+                            class="bg-gray-900 border border-yellow-600 rounded-lg p-2 md:p-3 cursor-pointer hover:bg-gray-800 hover:border-yellow-400 transition-colors">
+                            <img src="https://via.placeholder.com/100x100/1f2937/fbbf24?text=SSA"
+                                alt="Saint Seiya: Awakening" class="game-card-image mb-2">
+                            <h3 class="text-xs md:text-sm font-medium text-center text-yellow-300">Saint Seiya:
+                                Awakening</h3>
+                        </div>
+                        <div onclick="showGameDetail('marvelsuperwar')"
+                            class="bg-gray-900 border border-yellow-600 rounded-lg p-2 md:p-3 cursor-pointer hover:bg-gray-800 hover:border-yellow-400 transition-colors">
+                            <img src="https://via.placeholder.com/100x100/1f2937/fbbf24?text=MSW" alt="Marvel Super War"
+                                class="game-card-image mb-2">
+                            <h3 class="text-xs md:text-sm font-medium text-center text-yellow-300">Marvel Super War</h3>
+                        </div>
+                        <div onclick="showGameDetail('magicchess')"
+                            class="bg-gray-900 border border-yellow-600 rounded-lg p-2 md:p-3 cursor-pointer hover:bg-gray-800 hover:border-yellow-400 transition-colors">
+                            <img src="MAGIC CHESS.jpeg" alt="Magic Chess" class="game-card-image mb-2">
+                            <h3 class="text-xs md:text-sm font-medium text-center text-yellow-300">Magic Chess GoGo</h3>
+                        </div>
+                        <div onclick="showGameDetail('sausageman')"
+                            class="bg-gray-900 border border-yellow-600 rounded-lg p-2 md:p-3 cursor-pointer hover:bg-gray-800 hover:border-yellow-400 transition-colors">
+                            <img src="https://via.placeholder.com/100x100/1f2937/fbbf24?text=SM" alt="Sausage Man"
+                                class="game-card-image mb-2">
+                            <h3 class="text-xs md:text-sm font-medium text-center text-yellow-300">Sausage Man</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reseller Tab -->
+        <div id="reseller-tab" class="tab-content hidden">
+            <div class="text-center py-12">
+                <i class="fas fa-store text-6xl text-yellow-600 mb-4"></i>
+                <h3 class="text-xl font-semibold mb-2 text-yellow-300">Menjadi Reseller</h3>
+                <p class="text-yellow-500 mb-6">Bergabunglah dengan program reseller kami dan dapatkan keuntungan
+                    berlimpah!</p>
+                <button onclick="openWhatsApp()"
+                    class="bg-yellow-600 hover:bg-yellow-700 text-black px-6 py-3 rounded-lg font-medium transition-colors">
+                    Daftar Sekarang
+                </button>
+            </div>
+        </div>
+
+        <!-- Voucher Tab -->
+        <div id="voucher-tab" class="tab-content hidden">
+            <div class="text-center py-12">
+                <i class="fas fa-ticket-alt text-6xl text-yellow-600 mb-4"></i>
+                <h3 class="text-xl font-semibold mb-2 text-yellow-300">Voucher Digital</h3>
+                <p class="text-yellow-500 mb-6">Beli voucher digital untuk berbagai kebutuhan Anda</p>
+                <button
+                    class="bg-green-600 hover:bg-green-700 px-6 py-3 rounded-lg font-medium transition-colors text-white">
+                    Lihat Voucher
+                </button>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Game Detail Page - PERBAIKAN: Input ID dan Price List dalam satu halaman -->
+    <div id="game-detail-page" class="page hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex items-center mb-6">
+                <button onclick="showPage('home')" class="mr-4 text-yellow-500 hover:text-yellow-300">
+                    <i class="fas fa-arrow-left text-xl"></i>
+                </button>
+                <div class="flex items-center">
+                    <img id="game-detail-icon" src="" alt="" class="w-12 h-12 rounded-lg mr-3 border border-yellow-600">
+                    <div>
+                        <h1 id="game-detail-title" class="text-xl font-bold text-yellow-300"></h1>
+                        <p id="game-detail-subtitle" class="text-yellow-500 text-sm"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Left Column - Input Form dan Price Cards dalam satu kolom -->
+                <div class="lg:col-span-2">
+                    <!-- Input Form -->
+                    <div class="bg-gray-900 border border-yellow-600 rounded-lg p-6 mb-6">
+                        <h3 class="text-lg font-semibold mb-4 text-yellow-300">Masukkan Detail Akun</h3>
+                        <div id="input-form">
+                            <!-- Dynamic inputs akan dimasukkan di sini -->
+                        </div>
+                    </div>
+
+                    <!-- Price Cards - SEKARANG BERADA DI SAMPING INPUT FORM -->
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-semibold text-yellow-300">Pilih Nominal</h3>
+                        <div id="price-cards" class="space-y-6">
+                            <!-- Dynamic price cards akan dimasukkan di sini -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column - Order Summary -->
+                <div class="lg:col-span-1">
+                    <!-- Order Summary -->
+                    <div id="order-summary" class="bg-gray-900 border border-yellow-600 rounded-lg p-6 mb-6">
+                        <h3 class="text-lg font-semibold mb-4 text-yellow-300">Ringkasan Pesanan</h3>
+                        <div class="space-y-2 text-sm mb-4">
+                            <div class="flex justify-between">
+                                <span class="text-yellow-500">Produk:</span>
+                                <span id="summary-product" class="text-yellow-300">-</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-yellow-500">Harga:</span>
+                                <span id="summary-price" class="text-yellow-300">Rp 0</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-yellow-500">Jumlah:</span>
+                                <span id="summary-quantity" class="text-yellow-300">1</span>
+                            </div>
+                            <hr class="border-yellow-600">
+                            <div class="flex justify-between font-semibold">
+                                <span class="text-yellow-300">Total:</span>
+                                <span id="summary-total" class="text-yellow-400">Rp 0</span>
+                            </div>
+                        </div>
+                        <button id="order-btn" onclick="showPayment()"
+                            class="w-full bg-yellow-600 hover:bg-yellow-700 text-black py-3 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                            disabled>
+                            Beli Sekarang
+                        </button>
+                    </div>
+
+                    <!-- Reviews -->
+                    <div class="bg-gray-900 border border-yellow-600 rounded-lg p-6">
+                        <h3 class="text-lg font-semibold mb-4 text-yellow-300">Ulasan & Rating</h3>
+                        <div class="flex items-center mb-2">
+                            <div class="flex text-yellow-400 mr-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-sm text-yellow-500">4.99 (2,547 ulasan)</span>
+                        </div>
+                        <p class="text-sm text-yellow-500">Proses cepat, harga murah, terpercaya!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Page -->
+    <div id="payment-page" class="page hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex items-center mb-6">
+                <button onclick="showGameDetail(currentGame)" class="mr-4 text-yellow-500 hover:text-yellow-300">
+                    <i class="fas fa-arrow-left text-xl"></i>
+                </button>
+                <h1 class="text-xl font-bold text-yellow-300">Pembayaran</h1>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Left Column - Payment Methods -->
+                <div>
+                    <div class="bg-gray-900 border border-yellow-600 rounded-lg p-6 mb-6">
+                        <h3 class="text-lg font-semibold mb-4 text-yellow-300">Pilih Metode Pembayaran</h3>
+
+                        <!-- QRIS -->
+                        <div class="payment-method border border-yellow-600 rounded-lg p-4 mb-4 cursor-pointer hover:border-yellow-400 hover:bg-gray-800"
+                            onclick="selectPayment('qris')">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <img src="dana.jpeg" alt="QRIS" class="w-10 h-10 rounded mr-3">
+                                    <div>
+                                        <span class="font-medium text-yellow-300">Dana</span>
+                                        <p class="text-xs text-yellow-500">Scan</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-red-400 text-sm">+1%</span>
+                                    <p class="text-xs text-yellow-500">Biaya Admin</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="bg-gray-900 border border-yellow-600 rounded-lg p-6">
+                        <h3 class="text-lg font-semibold mb-4 text-yellow-300">Informasi Kontak</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2 text-yellow-400">Email</label>
+                                <input type="email" id="email"
+                                    class="w-full px-3 py-2 bg-gray-800 border border-yellow-600 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500 text-yellow-300 placeholder-yellow-600"
+                                    placeholder="email@example.com">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2 text-yellow-400">No. WhatsApp</label>
+                                <input type="tel" id="whatsapp"
+                                    class="w-full px-3 py-2 bg-gray-800 border border-yellow-600 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500 text-yellow-300 placeholder-yellow-600"
+                                    placeholder="08xxxxxxxxxx">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2 text-yellow-400">Kode Promo
+                                    (Opsional)</label>
+                                <div class="flex">
+                                    <input type="text" id="promo"
+                                        class="flex-1 px-3 py-2 bg-gray-800 border border-yellow-600 rounded-l-md focus:outline-none focus:ring-2 focus:ring-yellow-500 text-yellow-300 placeholder-yellow-600"
+                                        placeholder="Masukkan kode promo">
+                                    <button
+                                        class="px-4 py-2 bg-yellow-600 hover:bg-yellow-700 text-black rounded-r-md transition-colors">
+                                        Gunakan
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column - Order Summary -->
+                <div>
+                    <div class="bg-gray-900 border border-yellow-600 rounded-lg p-6 mb-6">
+                        <h3 class="text-lg font-semibold mb-4 text-yellow-300">Detail Pesanan</h3>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-yellow-500">Game:</span>
+                                <span id="payment-game" class="text-yellow-300">-</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-yellow-500">Produk:</span>
+                                <span id="payment-product" class="text-yellow-300">-</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-yellow-500">ID:</span>
+                                <span id="payment-id" class="text-yellow-300">-</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-yellow-500">Harga:</span>
+                                <span id="payment-price" class="text-yellow-300">Rp 0</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-yellow-500">Biaya Admin:</span>
+                                <span id="payment-fee" class="text-yellow-300">Rp 0</span>
+                            </div>
+                            <hr class="border-yellow-600">
+                            <div class="flex justify-between font-semibold">
+                                <span class="text-yellow-300">Total Bayar:</span>
+                                <span id="payment-total" class="text-yellow-400">Rp 0</span>
+                            </div>
+                        </div>
+                        <button onclick="processPayment()"
+                            class="w-full bg-yellow-600 hover:bg-yellow-700 text-black py-3 rounded-lg font-medium transition-colors mt-6">
+                            Bayar Sekarang
+                        </button>
+                    </div>
+
+                    <!-- FAQ -->
+                    <div class="bg-gray-900 border border-yellow-600 rounded-lg p-6">
+                        <h3 class="text-lg font-semibold mb-4 text-yellow-300">FAQ</h3>
+                        <div class="space-y-3 text-sm">
+                            <div>
+                                <h4 class="font-medium text-yellow-400 mb-1">Berapa lama proses top up?</h4>
+                                <p class="text-yellow-500">Biasanya 1-5 menit setelah pembayaran berhasil.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-yellow-400 mb-1">Apakah aman?</h4>
+                                <p class="text-yellow-500">100% aman dan terpercaya.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-yellow-400 mb-1">Bisa refund?</h4>
+                                <p class="text-yellow-500">Tidak bisa refund jika sudah masuk ke akun game.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal - TAMBAHAN: Pop up konfirmasi sebelum invoice -->
+    <div id="confirmation-modal"
+        class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-gray-900 border border-yellow-600 rounded-lg p-8 m-4 max-w-md w-full text-center relative">
+            <!-- Confetti Container -->
+            <div id="confetti-container" class="absolute inset-0"></div>
+
+            <div class="relative z-10">
+                <div class="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-check text-3xl text-white"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4 text-green-400">Konfirmasi Pembayaran</h3>
+                <div class="space-y-2 text-sm mb-6">
+                    <div class="flex justify-between">
+                        <span class="text-yellow-500">Game:</span>
+                        <span id="confirm-game" class="text-yellow-300">-</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-yellow-500">ID:</span>
+                        <span id="confirm-id" class="text-yellow-300">-</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-yellow-500">Produk:</span>
+                        <span id="confirm-product" class="text-yellow-300">-</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-yellow-500">Payment:</span>
+                        <span id="confirm-payment" class="text-yellow-300">-</span>
+                    </div>
+                    <div class="flex justify-between font-bold">
+                        <span class="text-yellow-500">Total:</span>
+                        <span id="confirm-total" class="text-yellow-300">-</span>
+                    </div>
+                </div>
+                <button onclick="showInvoice()"
+                    class="bg-yellow-600 hover:bg-yellow-700 text-black px-6 py-3 rounded-lg font-medium transition-colors mr-3">
+                    Lanjut ke Invoice
+                </button>
+                <button onclick="closeModal()"
+                    class="bg-gray-600 hover:bg-gray-700 text-yellow-300 px-6 py-3 rounded-lg font-medium transition-colors">
+                    Batal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Invoice Page -->
+    <div id="invoice-page" class="page hidden">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center">
+                    <button onclick="showPage('home')" class="mr-4 text-yellow-500 hover:text-yellow-300">
+                        <i class="fas fa-arrow-left text-xl"></i>
+                    </button>
+                    <h1 class="text-xl font-bold text-yellow-300">Invoice Pembayaran</h1>
+                </div>
+                <span id="invoice-number" class="text-sm text-yellow-500">#INV-000001</span>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="bg-gray-900 border border-yellow-600 rounded-lg p-6 mb-6">
+                <h3 class="text-lg font-semibold mb-4 text-yellow-300">Status Transaksi</h3>
+                <div class="flex items-center justify-between relative">
+                    <div class="absolute top-4 left-0 w-full h-0.5 bg-gray-700"></div>
+                    <div id="progress-line"
+                        class="absolute top-4 left-0 h-0.5 bg-yellow-500 transition-all duration-1000"
+                        style="width: 75%"></div>
+
+                    <div class="relative flex flex-col items-center">
+                        <div class="w-8 h-8 bg-yellow-500 rounded-full flex items-center justify-center mb-2">
+                            <i class="fas fa-check text-black text-sm"></i>
+                        </div>
+                        <span class="text-xs text-center text-yellow-400">Transaksi<br>Dibuat</span>
+                    </div>
+                    <div class="relative flex flex-col items-center">
+                        <div class="w-8 h-8 bg-yellow-500 rounded-full flex items-center justify-center mb-2">
+                            <i class="fas fa-check text-black text-sm"></i>
+                        </div>
+                        <span class="text-xs text-center text-yellow-400">Pembayaran<br>Berhasil</span>
+                    </div>
+                    <div class="relative flex flex-col items-center">
+                        <div class="w-8 h-8 bg-yellow-500 rounded-full flex items-center justify-center mb-2">
+                            <i class="fas fa-check text-black text-sm"></i>
+                        </div>
+                        <span class="text-xs text-center text-yellow-400">Sedang di<br>Proses</span>
+                    </div>
+                    <div class="relative flex flex-col items-center">
+                        <div class="w-8 h-8 bg-gray-600 rounded-full flex items-center justify-center mb-2">
+                            <i class="fas fa-clock text-gray-400 text-sm"></i>
+                        </div>
+                        <span class="text-xs text-center text-yellow-500">Transaksi<br>Selesai</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Countdown Timer -->
+            <div class="bg-gray-900 border border-yellow-600 rounded-lg p-6 mb-6">
+                <h3 class="text-lg font-semibold mb-4 text-yellow-300">Waktu Pembayaran Tersisa</h3>
+                <div class="flex items-center justify-center">
+                    <div class="text-center mx-4">
+                        <div id="hours" class="text-3xl font-bold text-yellow-400">00</div>
+                        <div class="text-sm text-yellow-500">Jam</div>
+                    </div>
+                    <div class="text-2xl text-yellow-400">:</div>
+                    <div class="text-center mx-4">
+                        <div id="minutes" class="text-3xl font-bold text-yellow-400">15</div>
+                        <div class="text-sm text-yellow-500">Menit</div>
+                    </div>
+                    <div class="text-2xl text-yellow-400">:</div>
+                    <div class="text-center mx-4">
+                        <div id="seconds" class="text-3xl font-bold text-yellow-400">00</div>
+                        <div class="text-sm text-yellow-500">Detik</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Account Information -->
+                <div class="bg-gray-900 border border-yellow-600 rounded-lg p-6">
+                    <h3 class="text-lg font-semibold mb-4 text-yellow-300">Informasi Akun</h3>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-yellow-500">Game:</span>
+                            <span id="invoice-game" class="text-yellow-300">Mobile Legends</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-yellow-500">ID Game:</span>
+                            <span id="invoice-id" class="text-yellow-300">123456789</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-yellow-500">Produk:</span>
+                            <span id="invoice-product" class="text-yellow-300">100 Diamonds</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-yellow-500">Metode Bayar:</span>
+                            <span id="invoice-method" class="text-yellow-300">QRIS</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-yellow-500">Total Bayar:</span>
+                            <span id="invoice-total" class="text-yellow-400 font-semibold">Rp 25.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QR Code -->
+                <div class="bg-gray-900 border border-yellow-600 rounded-lg p-6 text-center">
+                    <h3 class="text-lg font-semibold mb-4 text-yellow-300">QR Code Pembayaran</h3>
+                    <div class="bg-white p-4 rounded-lg inline-block mb-4">
+                        <img src="qr.jpg" alt="QR Code" class="w-48 h-48">
+                    </div>
+                    <div class="space-y-3">
+                        <p>⚠️ Sebelum melakukan pembayaran,harap konfirmasi dengan admin terlebih dahulu.</p>
+                        <button onclick="confirmOrder()"
+                            class="w-full bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg font-medium transition-colors">
+                            <i class="fas fa-check mr-2"></i>Konfirmasi Pesanan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cek Transaksi Page -->
+    <div id="cek-transaksi-page" class="page hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <h1 class="text-2xl font-bold mb-6 text-yellow-300">Cek Transaksi</h1>
+
+            <!-- Search Form -->
+            <div class="bg-gray-900 border border-yellow-600 rounded-lg p-6 mb-6">
+                <h3 class="text-lg font-semibold mb-4 text-yellow-300">Cari Transaksi</h3>
+                <div class="flex gap-3">
+                    <input type="text" id="search-invoice"
+                        class="flex-1 px-3 py-2 bg-gray-800 border border-yellow-600 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500 text-yellow-300 placeholder-yellow-600"
+                        placeholder="Masukkan Nomor Invoice">
+                    <button onclick="searchTransaction()"
+                        class="px-6 py-2 bg-yellow-600 hover:bg-yellow-700 text-black rounded-md font-medium transition-colors">
+                        <i class="fas fa-search mr-2"></i>Cari
+                    </button>
+                </div>
+            </div>
+
+            <!-- Transaction Table -->
+            <div class="bg-gray-900 border border-yellow-600 rounded-lg p-6">
+                <h3 class="text-lg font-semibold mb-4 text-yellow-300">Riwayat Transaksi</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b border-yellow-600">
+                                <th class="text-left py-3 px-2 text-yellow-400">Tanggal</th>
+                                <th class="text-left py-3 px-2 text-yellow-400">No. Invoice</th>
+                                <th class="text-left py-3 px-2 text-yellow-400">Game</th>
+                                <th class="text-left py-3 px-2 text-yellow-400">Harga</th>
+                                <th class="text-left py-3 px-2 text-yellow-400">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transaction-table">
+                            <tr class="border-b border-yellow-600">
+                                <td class="py-3 px-2 text-yellow-300">17/09/2025</td>
+                                <td class="py-3 px-2 text-yellow-300">#INV-000001</td>
+                                <td class="py-3 px-2 text-yellow-300">Mobile Legends</td>
+                                <td class="py-3 px-2 text-yellow-300">Rp 25.000</td>
+                                <td class="py-3 px-2"><span
+                                        class="bg-green-500 text-white px-2 py-1 rounded-full text-xs">Berhasil</span>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-yellow-600">
+                                <td class="py-3 px-2 text-yellow-300">16/09/2025</td>
+                                <td class="py-3 px-2 text-yellow-300">#INV-000002</td>
+                                <td class="py-3 px-2 text-yellow-300">Free Fire</td>
+                                <td class="py-3 px-2 text-yellow-300">Rp 15.000</td>
+                                <td class="py-3 px-2"><span
+                                        class="bg-green-500 px-2 py-1 rounded-full text-xs text-white">Berhasil</span>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-yellow-600">
+                                <td class="py-3 px-2 text-yellow-300">15/09/2025</td>
+                                <td class="py-3 px-2 text-yellow-300">#INV-000003</td>
+                                <td class="py-3 px-2 text-yellow-300">PUBG Mobile</td>
+                                <td class="py-3 px-2 text-yellow-300">Rp 50.000</td>
+                                <td class="py-3 px-2"><span
+                                        class="bg-green-500 px-2 py-1 rounded-full text-xs text-white">Berhasil</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaderboard Page -->
+    <div id="leaderboard-page" class="page hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <h1 class="text-2xl font-bold mb-2 text-center text-yellow-300">Top 10 Pembelian Terbanyak</h1>
+            <p class="text-center text-yellow-500 mb-6">di CreatorMotionID</p>
+
+            <!-- Leaderboard Tabs -->
+            <div class="flex justify-center mb-6">
+                <div class="bg-gray-900 border border-yellow-600 rounded-lg p-1 flex">
+                    <button onclick="showLeaderboard('today')"
+                        class="leaderboard-tab px-4 py-2 text-sm font-medium rounded-md transition-colors bg-yellow-600 text-black">Hari
+                        Ini</button>
+                    <button onclick="showLeaderboard('week')"
+                        class="leaderboard-tab px-4 py-2 text-sm font-medium rounded-md transition-colors text-yellow-400 hover:text-yellow-300">Minggu
+                        Ini</button>
+                    <button onclick="showLeaderboard('month')"
+                        class="leaderboard-tab px-4 py-2 text-sm font-medium rounded-md transition-colors text-yellow-400 hover:text-yellow-300">Bulan
+                        Ini</button>
+                </div>
+            </div>
+
+            <!-- Leaderboard Content -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Today -->
+                <div id="today-leaderboard" class="leaderboard-content">
+                    <div class="bg-gray-900 border border-yellow-600 rounded-lg p-6">
+                        <h3 class="text-lg font-semibold mb-4 text-center text-yellow-300">🏆 Hari Ini</h3>
+                        <div class="space-y-3">
+                            <div
+                                class="flex items-center p-3 bg-gradient-to-r from-yellow-600 to-yellow-500 rounded-lg">
+                                <div class="text-2xl font-bold mr-3 text-black">1</div>
+                                <img src="https://via.placeholder.com/40x40/f59e0b/000000?text=J" alt="Avatar"
+                                    class="w-10 h-10 rounded-full mr-3">
+                                <div class="flex-1">
+                                    <div class="flex items-center">
+                                        <span className="font-semibold text-black">Jeychow</span>
+                                        <i class="fas fa-check-circle text-yellow-900 ml-2"></i>
+                                    </div>
+                                    <div class="text-sm text-black">247 pembelian</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center p-3 bg-gradient-to-r from-gray-400 to-gray-500 rounded-lg">
+                                <div class="text-2xl font-bold mr-3 text-black">2</div>
+                                <img src="https://via.placeholder.com/40x40/9ca3af/000000?text=G" alt="Avatar"
+                                    class="w-10 h-10 rounded-full mr-3">
+                                <div class="flex-1">
+                                    <div class="flex items-center">
+                                        <span class="font-semibold text-black">GamerPro</span>
+                                        <i class="fas fa-check-circle text-gray-700 ml-2"></i>
+                                    </div>
+                                    <div class="text-sm text-black">189 pembelian</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center p-3 bg-gradient-to-r from-amber-600 to-amber-500 rounded-lg">
+                                <div class="text-2xl font-bold mr-3 text-black">3</div>
+                                <img src="https://via.placeholder.com/40x40/f59e0b/000000?text=T" alt="Avatar"
+                                    class="w-10 h-10 rounded-full mr-3">
+                                <div class="flex-1">
+                                    <div class="flex items-center">
+                                        <span class="font-semibold text-black">TopUpKing</span>
+                                        <i class="fas fa-check-circle text-amber-800 ml-2"></i>
+                                    </div>
+                                    <div class="text-sm text-black">156 pembelian</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Week -->
+                <div id="week-leaderboard" class="leaderboard-content hidden">
+                    <div class="bg-gray-900 border border-yellow-600 rounded-lg p-6">
+                        <h3 class="text-lg font-semibold mb-4 text-center text-yellow-300">📅 Minggu Ini</h3>
+                        <div class="space-y-3">
+                            <!-- Similar structure as today but with different data -->
+                            <div
+                                class="flex items-center p-3 bg-gradient-to-r from-yellow-600 to-yellow-500 rounded-lg">
+                                <div class="text-2xl font-bold mr-3 text-black">1</div>
+                                <img src="https://via.placeholder.com/40x40/f59e0b/000000?text=S" alt="Avatar"
+                                    class="w-10 h-10 rounded-full mr-3">
+                                <div class="flex-1">
+                                    <div class="flex items-center">
+                                        <span class="font-semibold text-black">SuperGamer</span>
+                                        <i class="fas fa-check-circle text-yellow-900 ml-2"></i>
+                                    </div>
+                                    <div class="text-sm text-black">1,247 pembelian</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Month -->
+                <div id="month-leaderboard" class="leaderboard-content hidden">
+                    <div class="bg-gray-900 border border-yellow-600 rounded-lg p-6">
+                        <h3 class="text-lg font-semibold mb-4 text-center text-yellow-300">📆 Bulan Ini</h3>
+                        <div class="space-y-3">
+                            <!-- Similar structure as today but with different data -->
+                            <div
+                                class="flex items-center p-3 bg-gradient-to-r from-yellow-600 to-yellow-500 rounded-lg">
+                                <div class="text-2xl font-bold mr-3 text-black">1</div>
+                                <img src="https://via.placeholder.com/40x40/f59e0b/000000?text=L" alt="Avatar"
+                                    class="w-10 h-10 rounded-full mr-3">
+                                <div class="flex-1">
+                                    <div class="flex items-center">
+                                        <span class="font-semibold text-black">LegendKiller</span>
+                                        <i class="fas fa-check-circle text-yellow-900 ml-2"></i>
+                                    </div>
+                                    <div class="text-sm text-black">5,247 pembelian</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="copyright">
+                &copy; 2025 PT. Galaxy Technology. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Game Data - SEKARANG 31 GAMES TOTAL (Sesuai Urutan yang Diminta)
+        const gameData = {
+            freefire: {
+                title: 'Free Fire',
+                subtitle: 'Garena',
+                icon: 'https://via.placeholder.com/100x100/1f2937/fbbf24?text=FF',
+                needServer: false,
+                prices: [
+                    {
+                        category: 'Diamond FF', items: [
+                            { name: '70 Diamonds', price: 15000, originalPrice: 18000 },
+                            { name: '140 Diamonds', price: 28000, originalPrice: 35000 },
+                            { name: '210 Diamonds', price: 42000, originalPrice: 52000 },
+                            { name: '280 Diamonds', price: 56000, originalPrice: 70000 },
+                            { name: '355 Diamonds', price: 70000, originalPrice: 87000 },
+                            { name: '425 Diamonds', price: 84000, originalPrice: 105000 }
+                        ]
+                    },
+                    {
+                        category: 'Membership', items: [
+                            { name: 'Membership Mingguan', price: 25000, originalPrice: 30000 },
+                            { name: 'Membership Bulanan', price: 85000, originalPrice: 100000 }
+                        ]
+                    }
+                ]
+            },
+            freefiremax: {
+                title: 'Free Fire Max',
+                subtitle: 'Garena',
+                icon: 'https://via.placeholder.com/100x100/1f2937/fbbf24?text=FFM',
+                needServer: false,
+                prices: [
+                    {
+                        category: 'Diamond FF Max', items: [
+                            { name: '70 Diamonds', price: 15000, originalPrice: 18000 },
+                            { name: '140 Diamonds', price: 28000, originalPrice: 35000 },
+                            { name: '210 Diamonds', price: 42000, originalPrice: 52000 },
+                            { name: '280 Diamonds', price: 56000, originalPrice: 70000 },
+                            { name: '355 Diamonds', price: 70000, originalPrice: 87000 },
+                            { name: '425 Diamonds', price: 84000, originalPrice: 105000 }
+                        ]
+                    }
+                ]
+            },
+            pubg: {
+                title: 'PUBG Mobile',
+                subtitle: 'Tencent',
+                icon: 'https://via.placeholder.com/100x100/1f2937/fbbf24?text=PUBG',
+                needServer: false,
+                prices: [
+                    {
+                        category: 'UC PUBG', items: [
+                            { name: '60 UC', price: 15000, originalPrice: 18000 },
+                            { name: '120 UC', price: 28000, originalPrice: 35000 },
+                            { name: '180 UC', price: 42000, originalPrice: 52000 },
+                            { name: '240 UC', price: 56000, originalPrice: 70000 },
+                            { name: '300 UC', price: 70000, originalPrice: 87000 },
+                            { name: '600 UC', price: 140000, originalPrice: 175000 }
+                        ]
+                    }
+                ]
+            },
+            mlbb: {
+                title: 'Mobile Legends',
+                subtitle: 'Bang Bang',
+                icon: 'ML.jpeg',
+                needServer: true,
+                prices: [
+                    {
+                        category: 'WDP ML Murah', items: [
+                            { name: '86 Diamonds', price: 20000, originalPrice: 25000 },
+                            { name: '172 Diamonds', price: 40000, originalPrice: 50000 },
+                            { name: '257 Diamonds', price: 60000, originalPrice: 75000 },
+                            { name: '344 Diamonds', price: 80000, originalPrice: 100000 },
+                            { name: '429 Diamonds', price: 100000, originalPrice: 125000 },
+                            { name: '514 Diamonds', price: 120000, originalPrice: 150000 }
+                        ]
+                    },
+                    {
+                        category: 'Flash Sale', items: [
+                            { name: '706 Diamonds', price: 160000, originalPrice: 200000 },
+                            { name: '963 Diamonds', price: 220000, originalPrice: 275000 },
+                            { name: '1412 Diamonds', price: 320000, originalPrice: 400000 }
+                        ]
+                    }
+                ]
+            },
+            genshin: {
+                title: 'Genshin Impact',
+                subtitle: 'miHoYo',
+                icon: 'https://via.placeholder.com/100x100/1f2937/fbbf24?text=GI',
+                needServer: true,
+                prices: [
+                    {
+                        category: 'Genesis Crystal', items: [
+                            { name: '60 Genesis Crystal', price: 15000, originalPrice: 18000 },
+                            { name: '120 Genesis Crystal', price: 28000, originalPrice: 35000 },
+                            { name: '180 Genesis Crystal', price: 42000, originalPrice: 52000 },
+                            { name: '300 Genesis Crystal', price: 70000, originalPrice: 87000 },
+                            { name: '980 Genesis Crystal', price: 220000, originalPrice: 275000 }
+                        ]
+                    }
+                ]
+            },
+            valorant: {
+                title: 'Valorant',
+                subtitle: 'Riot Games',
+                icon: 'https://via.placeholder.com/100x100/1f2937/fbbf24?text=VAL',
+                needServer: false,
+                prices: [
+                    {
+                        category: 'VP Valorant', items: [
+                            { name: '125 VP', price: 15000, originalPrice: 18000 },
+                            { name: '420 VP', price: 50000, originalPrice: 60000 },
+                            { name: '700 VP', price: 85000, originalPrice: 100000 }
+                        ]
+                    }
+                ]
+            },
+            roblox: {
+                title: 'Roblox',
+                subtitle: 'Roblox Corporation',
+                icon: 'https://via.placeholder.com/100x100/1f2937/fbbf24?text=RBX',
+                needServer: false,
+                prices: [
+                    {
+                        category: 'Robux', items: [
+                            { name: '80 Robux', price: 15000, originalPrice: 18000 },
+                            { name: '240 Robux', price: 42000, originalPrice: 52000 },
+                            { name: '400 Robux', price: 70000, originalPrice: 87000 }
+                        ]
+                    }
+                ]
+            },
+            wildrift: {
+                title: 'Wild Rift',
+                subtitle: 'Riot Games',
+                icon: 'https://via.placeholder.com/100x100/1f2937/fbbf24?text=WR',
+                needServer: false,
+                prices: [
+                    {
+                        category: 'Wild Cores', items: [
+                            { name: '120 Wild Cores', price: 15000, originalPrice: 18000 },
+                            { name: '265 Wild Cores', price: 30000, originalPrice: 36000 },
+                            { name: '550 Wild Cores', price: 60000, originalPrice: 72000 }
+                        ]
+                    }
+                ]
+            },
+            codm: {
+                title: 'Call of Duty',
+                subtitle: 'Mobile',
+                icon: 'https://via.placeholder.com/100x100/1f2937/fbbf24?text=COD',
+                needServer: false,
+                prices: [
+                    {
+                        category: 'CP COD Mobile', items: [
+                            { name: '80 CP', price: 15000, originalPrice: 18000 },
+                            { name: '160 CP', price: 28000, originalPrice: 35000 },
+                            { name: '240 CP', price: 42000, originalPrice: 52000 },
+                            { name: '320 CP', price: 56000, originalPrice: 70000 },
+                            { name: '800 CP', price: 140000, originalPrice: 175000 }
+                        ]
+                    }
+                ]
+            },
+            hok: {
+                title: 'Honor of Kings',
+                subtitle: 'Tencent',
+                icon: 'https://via.placeholder.com/100x100/1f2937/fbbf24?text=HOK',
+                needServer: false,
+                prices: [
+                    {
+                        category: 'Tokens HOK', items: [
+                            { name: '60 Tokens', price: 15000, originalPrice: 18000 },
+                            { name: '180 Tokens', price: 42000, originalPrice: 52000 },
+                            { name: '300 Tokens', price: 70000, originalPrice: 87000 }
+                        ]
+                    }
+                ]
+            },
+            honkaistarrail: {
+                title: 'Honkai: Star Rail',
+                subtitle: 'miHoYo',
+                icon: 'https://via.placeholder.com/100x100/1f2937/fbbf24?text=HSR',
+                needServer: true,
+                prices: [
+                    {
+                        category: 'Oneiric Shard', items: [
+                            { name: '60 Oneiric Shard', price: 15000, originalPrice: 18000 },
+                            { name: '180 Oneiric Shard', price: 42000, originalPrice: 52000 },
+                            { name: '300 Oneiric Shard', price: 70000, originalPrice: 87000 },
+                            { name: '980 Oneiric Shard', price: 220000, originalPrice: 275000 }
+                        ]
+                    }
+                ]
+            },
+            ragnarokorigin: {
+                title: 'Ragnarok Origin',
+                subtitle: 'Gravity',
+                icon: 'https://via.placeholder.com/100x100/1f2937/fbbf24?text=RO',
+                needServer: true,
+                prices: [
+                    {
+                        category: 'Big Cat Coin', items: [
+                            { name: '60 Big Cat Coin', price: 15000, originalPrice: 18000 },
+                            { name: '180 Big Cat Coin', price: 42000, originalPrice: 52000 },
+                            { name: '300 Big Cat Coin', price: 70000, originalPrice: 87000 }
+                        ]
+                    }
+                ]
+            },
+            higgsdomino: {
+                title: 'Higgs Domino Island',
+                subtitle: 'Higgs Games',
+                icon: 'https://via.placeholder.com/100x100/1f2937/fbbf24?text=HD',
+                needServer: false,
+                prices: [
+                    {
+                        category: 'Koin Emas Higgs', items: [
+                            { name: '200M Koin Emas', price: 15000, originalPrice: 18000 },
+                            { name: '400M Koin Emas', price: 28000, originalPrice: 35000 },
+                            { name: '700M Koin Emas', price: 50000, originalPrice: 60000 },
+                            { name: '1B Koin Emas', price: 70000, originalPrice: 87000 }
+                        ]
+                    }
+                ]
+            },
+            aov: {
+                title: 'Arena of Valor',
+                subtitle: 'Garena',
+                icon: 'https://via.placeholder.com/100x100/1f2937/fbbf24?text=AOV',
+                needServer: false,
+                prices: [
+                    {
+                        category: 'Voucher AOV', items: [
+                            { name: '50 Voucher', price: 15000, originalPrice: 18000 },
+                            { name: '100 Voucher', price: 28000, originalPrice: 35000 },
+                            { name: '150 Voucher', price: 42000, originalPrice: 52000 }
+                        ]
+                    }
+                ]
+            },
+            ragnarokm: {
+                title: 'Ragnarok M: Eternal Love',
+                subtitle: 'Gravity',
+                icon: 'https://via.placeholder.com/100x100/1f2937/fbbf24?text=ROM',
+                needServer: true,
+                prices: [
+                    {
+                        category: 'Big Cat Coin ROM', items: [
+                            { name: '60 Big Cat Coin', price: 15000, originalPrice: 18000 },
+                            { name: '180 Big Cat Coin', price: 42000, originalPrice: 52000 },
+                            { name: '300 Big Cat Coin', price: 70000, originalPrice: 87000 }
+                        ]
+                    }
+                ]
+            },
+            onepunchman: {
+                title: 'One Punch Man: The Strongest',
+                subtitle: 'Oasis Games',
+                icon: 'https://via.placeholder.com/100x100/1f2937/fbbf24?text=OPM',
+                needServer: true,
+                prices: [
+                    {
+                        category: 'Diamonds OPM', items: [
+                            { name: '60 Diamonds', price: 15000, originalPrice: 18000 },
+                            { name: '180 Diamonds', price: 42000, originalPrice: 52000 },
+                            { name: '300 Diamonds', price: 70000, originalPrice: 87000 }
+                        ]
+                    }
+                ]
+            },
+            identityv: {
+                title: 'Identity V',
+                subtitle: 'NetEase',
+                icon: 'https://via.placeholder.com/100x100/1f2937/fbbf24?text=IDV',
+                needServer: false,
+                prices: [
+                    {
+                        category: 'Echoes Identity V', items: [
+                            { name: '60 Echoes', price: 15000, originalPrice: 18000 },
+                            { name: '180 Echoes', price: 42000, originalPrice: 52000 },
+                            { name: '300 Echoes', price: 70000, originalPrice: 87000 }
+                        ]
+                    }
+                ]
+            },
+            lifeafter: {
+                title: 'LifeAfter',
+                subtitle: 'NetEase',
+                icon: 'https://via.placeholder.com/100x100/1f2937/fbbf24?text=LA',
+                needServer: true,
+                prices: [
+                    {
+                        category: 'Credits LifeAfter', items: [
+                            { name: '60 Credits', price: 15000, originalPrice: 18000 },
+                            { name: '180 Credits', price: 42000, originalPrice: 52000 },
+                            { name: '300 Credits', price: 70000, originalPrice: 87000 }
+                        ]
+                    }
+                ]
+            },
+            ffbe: {
+                title: 'Final Fantasy Brave Exvius',
+                subtitle: 'Square Enix',
+                icon: 'https://via.placeholder.com/100x100/1f2937/fbbf24?text=FFBE',
+                needServer: false,
+                prices: [
+                    {
+                        category: 'Lapis FFBE', items: [
+                            { name: '500 Lapis', price: 15000, originalPrice: 18000 },
+                            { name: '1500 Lapis', price: 42000, originalPrice: 52000 },
+                            { name: '3000 Lapis', price: 80000, originalPrice: 100000 }
+                        ]
+                    }
+                ]
+            },
+            dragonnest2: {
+                title: 'Dragon Nest 2',
+                subtitle: 'Level Infinite',
+                icon: 'https://via.placeholder.com/100x100/1f2937/fbbf24?text=DN2',
+                needServer: true,
+                prices: [
+                    {
+                        category: 'Crystals DN2', items: [
+                            { name: '60 Crystals', price: 15000, originalPrice: 18000 },
+                            { name: '180 Crystals', price: 42000, originalPrice: 52000 },
+                            { name: '300 Crystals', price: 70000, originalPrice: 87000 }
+                        ]
+                    }
+                ]
+            },
+            toweroffantasy: {
+                title: 'Tower of Fantasy',
+                subtitle: 'Level Infinite',
+                icon: 'https://via.placeholder.com/100x100/1f2937/fbbf24?text=TOF',
+                needServer: true,
+                prices: [
+                    {
+                        category: 'Tanium TOF', items: [
+                            { name: '60 Tanium', price: 15000, originalPrice: 18000 },
+                            { name: '180 Tanium', price: 42000, originalPrice: 52000 },
+                            { name: '300 Tanium', price: 70000, originalPrice: 87000 }
+                        ]
+                    }
+                ]
+            },
+            gameofsultans: {
+                title: 'Game of Sultans',
+                subtitle: 'Mechanist Games',
+                icon: 'https://via.placeholder.com/100x100/1f2937/fbbf24?text=GOS',
+                needServer: false,
+                prices: [
+                    {
+                        category: 'Diamonds GOS', items: [
+                            { name: '60 Diamonds', price: 15000, originalPrice: 18000 },
+                            { name: '180 Diamonds', price: 42000, originalPrice: 52000 },
+                            { name: '300 Diamonds', price: 70000, originalPrice: 87000 }
+                        ]
+                    }
+                ]
+            },
+            maplestorym: {
+                title: 'MapleStory M',
+                subtitle: 'Nexon',
+                icon: 'https://via.placeholder.com/100x100/1f2937/fbbf24?text=MSM',
+                needServer: true,
+                prices: [
+                    {
+                        category: 'Crystals MSM', items: [
+                            { name: '60 Crystals', price: 15000, originalPrice: 18000 },
+                            { name: '180 Crystals', price: 42000, originalPrice: 52000 },
+                            { name: '300 Crystals', price: 70000, originalPrice: 87000 }
+                        ]
+                    }
+                ]
+            },
+            lostsagaorigin: {
+                title: 'Lost Saga Origin',
+                subtitle: 'IO Entertainment',
+                icon: 'https://via.placeholder.com/100x100/1f2937/fbbf24?text=LSO',
+                needServer: true,
+                prices: [
+                    {
+                        category: 'Crystals LSO', items: [
+                            { name: '100 Crystals', price: 15000, originalPrice: 18000 },
+                            { name: '300 Crystals', price: 42000, originalPrice: 52000 },
+                            { name: '500 Crystals', price: 70000, originalPrice: 87000 }
+                        ]
+                    }
+                ]
+            },
+            narutoslugfestx: {
+                title: 'Naruto SlugfestX',
+                subtitle: 'GameSamba',
+                icon: 'https://via.placeholder.com/100x100/1f2937/fbbf24?text=NSX',
+                needServer: true,
+                prices: [
+                    {
+                        category: 'Ingots Naruto', items: [
+                            { name: '60 Ingots', price: 15000, originalPrice: 18000 },
+                            { name: '180 Ingots', price: 42000, originalPrice: 52000 },
+                            { name: '300 Ingots', price: 70000, originalPrice: 87000 }
+                        ]
+                    }
+                ]
+            },
+            muorigin3: {
+                title: 'MU Origin 3',
+                subtitle: 'FingerFun',
+                icon: 'https://via.placeholder.com/100x100/1f2937/fbbf24?text=MU3',
+                needServer: true,
+                prices: [
+                    {
+                        category: 'Diamonds MU3', items: [
+                            { name: '60 Diamonds', price: 15000, originalPrice: 18000 },
+                            { name: '180 Diamonds', price: 42000, originalPrice: 52000 },
+                            { name: '300 Diamonds', price: 70000, originalPrice: 87000 }
+                        ]
+                    }
+                ]
+            },
+            legendsofruneterra: {
+                title: 'Legends of Runeterra',
+                subtitle: 'Riot Games',
+                icon: 'https://via.placeholder.com/100x100/1f2937/fbbf24?text=LOR',
+                needServer: false,
+                prices: [
+                    {
+                        category: 'Coins LoR', items: [
+                            { name: '500 Coins', price: 15000, originalPrice: 18000 },
+                            { name: '1500 Coins', price: 42000, originalPrice: 52000 },
+                            { name: '2500 Coins', price: 70000, originalPrice: 87000 }
+                        ]
+                    }
+                ]
+            },
+            saintseiya: {
+                title: 'Saint Seiya: Awakening',
+                subtitle: 'Tencent',
+                icon: 'https://via.placeholder.com/100x100/1f2937/fbbf24?text=SSA',
+                needServer: true,
+                prices: [
+                    {
+                        category: 'Diamonds SSA', items: [
+                            { name: '60 Diamonds', price: 15000, originalPrice: 18000 },
+                            { name: '180 Diamonds', price: 42000, originalPrice: 52000 },
+                            { name: '300 Diamonds', price: 70000, originalPrice: 87000 }
+                        ]
+                    }
+                ]
+            },
+            marvelsuperwar: {
+                title: 'Marvel Super War',
+                subtitle: 'NetEase',
+                icon: 'https://via.placeholder.com/100x100/1f2937/fbbf24?text=MSW',
+                needServer: true,
+                prices: [
+                    {
+                        category: 'Credits MSW', items: [
+                            { name: '60 Credits', price: 15000, originalPrice: 18000 },
+                            { name: '180 Credits', price: 42000, originalPrice: 52000 },
+                            { name: '300 Credits', price: 70000, originalPrice: 87000 }
+                        ]
+                    }
+                ]
+            },
+            magicchessgogo: {
+                title: 'Magic Chess GoGo',
+                subtitle: 'Moonton',
+                icon: 'https://via.placeholder.com/100x100/1f2937/fbbf24?text=MCG',
+                needServer: true,
+                prices: [
+                    {
+                        category: 'Coins Magic Chess GoGo', items: [
+                            { name: '100 Coins', price: 10000, originalPrice: 12000 },
+                            { name: '200 Coins', price: 20000, originalPrice: 24000 },
+                            { name: '500 Coins', price: 45000, originalPrice: 55000 }
+                        ]
+                    }
+                ]
+            },
+            sausageman: {
+                title: 'Sausage Man',
+                subtitle: 'X.D. Network',
+                icon: 'https://via.placeholder.com/100x100/1f2937/fbbf24?text=SM',
+                needServer: false,
+                prices: [
+                    {
+                        category: 'Candy Sausage Man', items: [
+                            { name: '60 Candy', price: 15000, originalPrice: 18000 },
+                            { name: '180 Candy', price: 42000, originalPrice: 52000 },
+                            { name: '300 Candy', price: 70000, originalPrice: 87000 }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        // Global Variables
+        let currentGame = '';
+        let selectedPrice = null;
+        let selectedPayment = '';
+        let orderData = {};
+        let currentSlide = 0;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function () {
+            setTimeout(() => {
+                document.getElementById('preloader').style.display = 'none';
+            }, 2000);
+
+            showPage('home');
+            startCountdown();
+            startBannerCarousel();
+        });
+
+        // Banner Carousel Functions
+        function startBannerCarousel() {
+            const slides = document.querySelectorAll('.banner-slide');
+
+            setInterval(() => {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('active');
+            }, 5000); // Change slide every 5 seconds
+        }
+
+        // WhatsApp Function
+        function openWhatsApp() {
+            const whatsappNumber = '6289505857065';
+            const message = 'Halo, saya tertarik untuk menjadi reseller CreatorMotionID. Mohon informasi lebih lanjut.';
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Order Confirmation Function
+        function confirmOrder() {
+            const whatsappNumber = '6289505857065';
+            const invoiceNumber = document.getElementById('invoice-number').textContent;
+
+            let message = `🎮 *KONFIRMASI PESANAN CREATORMOTION ID* 🎮\n\n`;
+            message += `📋 *Detail Pesanan:*\n`;
+            message += `• Invoice: ${invoiceNumber}\n`;
+            message += `• Game: ${orderData.game}\n`;
+            message += `• ID Game: ${orderData.gameId}\n`;
+
+            if (orderData.gameServer) {
+                message += `• Server: ${orderData.gameServer}\n`;
+            }
+
+            message += `• Produk: ${orderData.product}\n`;
+            message += `• Harga: Rp ${orderData.price.toLocaleString()}\n`;
+
+            if (orderData.fee > 0) {
+                message += `• Biaya Admin: Rp ${orderData.fee.toLocaleString()}\n`;
+            }
+
+            message += `• Total Bayar: Rp ${orderData.total.toLocaleString()}\n`;
+            message += `• Metode Pembayaran: ${selectedPayment.toUpperCase()}\n\n`;
+            message += `💬 Mohon segera diproses ya kak. Terima kasih! 🙏`;
+
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Navigation Functions
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.add('hidden');
+            });
+            document.getElementById(pageId + '-page').classList.remove('hidden');
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function showTab(tabId) {
+            // Update tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-yellow-600', 'text-black');
+                btn.classList.add('text-yellow-400');
+            });
+            event.target.classList.add('bg-yellow-600', 'text-black');
+            event.target.classList.remove('text-yellow-400');
+
+            // Show tab content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            document.getElementById(tabId + '-tab').classList.remove('hidden');
+        }
+
+        // Game Detail Functions
+        function showGameDetail(gameId) {
+            currentGame = gameId;
+            const game = gameData[gameId];
+
+            document.getElementById('game-detail-icon').src = game.icon;
+            document.getElementById('game-detail-title').textContent = game.title;
+            document.getElementById('game-detail-subtitle').textContent = game.subtitle;
+
+            // Create input form - DIPERBAIKI: cek apakah game butuh server atau tidak
+            const inputForm = document.getElementById('input-form');
+            if (game.needServer) {
+                inputForm.innerHTML = `
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-2 text-yellow-400">ID Game</label>
+                            <input type="text" id="game-id" class="w-full px-3 py-2 bg-gray-800 border border-yellow-600 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500 text-yellow-300 placeholder-yellow-600" placeholder="Masukkan ID">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2 text-yellow-400">Server</label>
+                            <input type="text" id="game-server" class="w-full px-3 py-2 bg-gray-800 border border-yellow-600 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500 text-yellow-300 placeholder-yellow-600" placeholder="Server">
+                        </div>
+                    </div>
+                `;
+            } else {
+                inputForm.innerHTML = `
+                    <div>
+                        <label class="block text-sm font-medium mb-2 text-yellow-400">ID Game</label>
+                        <input type="text" id="game-id" class="w-full px-3 py-2 bg-gray-800 border border-yellow-600 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500 text-yellow-300 placeholder-yellow-600" placeholder="Masukkan ID">
+                    </div>
+                `;
+            }
+
+            // Create price cards - PERBAIKAN: langsung tampil dalam satu halaman
+            const priceCards = document.getElementById('price-cards');
+            let priceHTML = '';
+
+            game.prices.forEach(category => {
+                priceHTML += `
+                    <div class="mb-6">
+                        <h4 class="font-semibold text-yellow-400 mb-3">${category.category}</h4>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                `;
+                category.items.forEach(item => {
+                    const discount = Math.round(((item.originalPrice - item.price) / item.originalPrice) * 100);
+                    priceHTML += `
+                        <div class="price-card border border-yellow-600 rounded-lg p-3 cursor-pointer hover:border-yellow-400 hover:bg-gray-800 transition-colors" onclick="selectPrice('${item.name}', ${item.price})">
+                            <div class="text-center">
+                                <h5 class="font-medium text-sm mb-1 text-yellow-300">${item.name}</h5>
+                                <div class="text-xs text-yellow-500 line-through mb-1">Rp ${item.originalPrice.toLocaleString()}</div>
+                                <div class="font-bold text-yellow-400">Rp ${item.price.toLocaleString()}</div>
+                                <div class="text-xs bg-red-500 text-white px-2 py-1 rounded-full mt-2">${discount}% OFF</div>
+                            </div>
+                        </div>
+                    `;
+                });
+                priceHTML += `</div></div>`;
+            });
+
+            priceCards.innerHTML = priceHTML;
+
+            showPage('game-detail');
+        }
+
+        function selectPrice(productName, price) {
+            selectedPrice = { name: productName, price: price };
+
+            // Update active card
+            document.querySelectorAll('.price-card').forEach(card => {
+                card.classList.remove('border-yellow-400', 'bg-yellow-600', 'bg-opacity-20');
+                card.classList.add('border-yellow-600');
+            });
+            event.currentTarget.classList.add('border-yellow-400', 'bg-yellow-600', 'bg-opacity-20');
+            event.currentTarget.classList.remove('border-yellow-600');
+
+            // Update order summary
+            document.getElementById('summary-product').textContent = productName;
+            document.getElementById('summary-price').textContent = `Rp ${price.toLocaleString()}`;
+            document.getElementById('summary-total').textContent = `Rp ${price.toLocaleString()}`;
+
+            // Enable order button
+            document.getElementById('order-btn').disabled = false;
+            document.getElementById('order-btn').classList.remove('opacity-50', 'cursor-not-allowed');
+        }
+
+        // Payment Functions
+        function showPayment() {
+            const gameId = document.getElementById('game-id').value;
+            const gameServer = document.getElementById('game-server')?.value || '';
+
+            if (!gameId || !selectedPrice) {
+                alert('Mohon lengkapi semua field!');
+                return;
+            }
+
+            // Update payment summary
+            document.getElementById('payment-game').textContent = gameData[currentGame].title;
+            document.getElementById('payment-product').textContent = selectedPrice.name;
+            document.getElementById('payment-id').textContent = gameServer ? `${gameId} (${gameServer})` : gameId;
+            document.getElementById('payment-price').textContent = `Rp ${selectedPrice.price.toLocaleString()}`;
+            document.getElementById('payment-fee').textContent = 'Rp 0';
+            document.getElementById('payment-total').textContent = `Rp ${selectedPrice.price.toLocaleString()}`;
+
+            // Store order data
+            orderData = {
+                game: gameData[currentGame].title,
+                gameId: gameId,
+                gameServer: gameServer,
+                product: selectedPrice.name,
+                price: selectedPrice.price,
+                fee: 0,
+                total: selectedPrice.price
+            };
+
+            showPage('payment');
+        }
+
+        function selectPayment(method) {
+            selectedPayment = method;
+            let fee = 0;
+            let feeText = 'Rp 0';
+
+            // Remove active class from all payment methods
+            document.querySelectorAll('.payment-method').forEach(pm => {
+                pm.classList.remove('border-yellow-400', 'bg-yellow-600', 'bg-opacity-20');
+                pm.classList.add('border-yellow-600');
+            });
+
+            // Add active class to selected method
+            event.currentTarget.classList.add('border-yellow-400', 'bg-yellow-600', 'bg-opacity-20');
+            event.currentTarget.classList.remove('border-yellow-600');
+
+            // Calculate fee
+            if (method === 'qris') {
+                fee = Math.round(orderData.price * 0.01);
+                feeText = `Rp ${fee.toLocaleString()}`;
+            } else if (method === 'store') {
+                fee = 2500;
+                feeText = `Rp ${fee.toLocaleString()}`;
+            }
+
+            // Update total
+            const total = orderData.price + fee;
+            document.getElementById('payment-fee').textContent = feeText;
+            document.getElementById('payment-total').textContent = `Rp ${total.toLocaleString()}`;
+
+            orderData.fee = fee;
+            orderData.total = total;
+        }
+
+        function processPayment() {
+            const email = document.getElementById('email').value;
+            const whatsapp = document.getElementById('whatsapp').value;
+
+            if (!email || !whatsapp || !selectedPayment) {
+                alert('Mohon lengkapi semua field dan pilih metode pembayaran!');
+                return;
+            }
+
+            // PERBAIKAN: Show confirmation modal instead of directly going to invoice
+            showConfirmation();
+        }
+
+        function showConfirmation() {
+            // Update confirmation details
+            document.getElementById('confirm-game').textContent = orderData.game;
+            document.getElementById('confirm-id').textContent = orderData.gameServer ?
+                `${orderData.gameId} (${orderData.gameServer})` : orderData.gameId;
+            document.getElementById('confirm-product').textContent = orderData.product;
+            document.getElementById('confirm-payment').textContent = selectedPayment.toUpperCase();
+            document.getElementById('confirm-total').textContent = `Rp ${orderData.total.toLocaleString()}`;
+
+            // Show modal
+            document.getElementById('confirmation-modal').classList.remove('hidden');
+
+            // Add confetti
+            createConfetti();
+        }
+
+        function createConfetti() {
+            const container = document.getElementById('confetti-container');
+            container.innerHTML = '';
+
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.animationDelay = Math.random() * 3 + 's';
+                confetti.style.animationDuration = (Math.random() * 2 + 1) + 's';
+                container.appendChild(confetti);
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('confirmation-modal').classList.add('hidden');
+        }
+
+        function showInvoice() {
+            // Update invoice details
+            document.getElementById('invoice-game').textContent = orderData.game;
+            document.getElementById('invoice-id').textContent = orderData.gameServer ?
+                `${orderData.gameId} (${orderData.gameServer})` : orderData.gameId;
+            document.getElementById('invoice-product').textContent = orderData.product;
+            document.getElementById('invoice-method').textContent = selectedPayment.toUpperCase();
+            document.getElementById('invoice-total').textContent = `Rp ${orderData.total.toLocaleString()}`;
+
+            document.getElementById('confirmation-modal').classList.add('hidden');
+            showPage('invoice');
+
+            // Start progress animation
+            setTimeout(() => {
+                document.getElementById('progress-line').style.width = '100%';
+                document.querySelectorAll('#invoice-page .w-8.h-8.bg-gray-600').forEach(el => {
+                    el.classList.remove('bg-gray-600');
+                    el.classList.add('bg-yellow-500');
+                    el.innerHTML = '<i class="fas fa-check text-black text-sm"></i>';
+                });
+            }, 2000);
+        }
+
+        // Transaction Functions
+        function searchTransaction() {
+            const invoiceNumber = document.getElementById('search-invoice').value;
+            if (!invoiceNumber) {
+                alert('Masukkan nomor invoice!');
+                return;
+            }
+
+            // Simple search simulation
+            const tableBody = document.getElementById('transaction-table');
+            tableBody.innerHTML = `
+                <tr class="border-b border-yellow-600">
+                    <td class="py-3 px-2 text-yellow-300">17/09/2025</td>
+                    <td class="py-3 px-2 text-yellow-300">${invoiceNumber}</td>
+                    <td class="py-3 px-2 text-yellow-300">Mobile Legends</td>
+                    <td class="py-3 px-2 text-yellow-300">Rp 25.000</td>
+                    <td class="py-3 px-2"><span class="bg-green-500 px-2 py-1 rounded-full text-xs text-white">Berhasil</span></td>
+                </tr>
+            `;
+        }
+
+        // Leaderboard Functions
+        function showLeaderboard(period) {
+            // Update tab buttons
+            document.querySelectorAll('.leaderboard-tab').forEach(tab => {
+                tab.classList.remove('bg-yellow-600', 'text-black');
+                tab.classList.add('text-yellow-400');
+            });
+            event.target.classList.add('bg-yellow-600', 'text-black');
+            event.target.classList.remove('text-yellow-400');
+
+            // Show content
+            document.querySelectorAll('.leaderboard-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            document.getElementById(period + '-leaderboard').classList.remove('hidden');
+        }
+
+        // Countdown Timer
+        function startCountdown() {
+            let totalSeconds = 15 * 60; // 15 minutes
+
+            function updateTimer() {
+                const hours = Math.floor(totalSeconds / 3600);
+                const minutes = Math.floor((totalSeconds % 3600) / 60);
+                const seconds = totalSeconds % 60;
+
+                document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+                document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+                document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+
+                if (totalSeconds > 0) {
+                    totalSeconds--;
+                    setTimeout(updateTimer, 1000);
+                }
+            }
+
+            updateTimer();
+        }
+
+        // Add input validation
+        document.addEventListener('input', function (e) {
+            if (e.target.id === 'game-id' || e.target.id === 'game-server') {
+                const gameId = document.getElementById('game-id').value;
+                const orderBtn = document.getElementById('order-btn');
+
+                if (gameId && selectedPrice) {
+                    orderBtn.disabled = false;
+                    orderBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                } else {
+                    orderBtn.disabled = true;
+                    orderBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
